@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "logsentry"
+version = "0.1.0"
+description = "Analyze web server logs for stats, errors, and anomalies"
+requires-python = ">=3.9"
+dependencies = ["click", "jinja2"]
+
+[project.scripts]
+logsentry = "logsentry.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/logsentry"]
