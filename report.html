@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LogSentry Report</title>
+    <style>
+        body { font-family: -apple-system, Segoe UI, sans-serif; margin: 40px; background: #f4f6f8; color: #222; }
+        h1 { color: #1a1a2e; }
+        .summary { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .alert { background: #fff3f3; border-left: 4px solid #e63946; padding: 12px 16px; margin-bottom: 10px; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eee; }
+        th { background: #1a1a2e; color: white; }
+        .status-2xx { color: #2a9d8f; font-weight: bold; }
+        .status-4xx { color: #e9c46a; font-weight: bold; }
+        .status-5xx { color: #e63946; font-weight: bold; }
+        .high-error { background: #fff3f3; }
+    </style>
+</head>
+<body>
+    <h1>LogSentry Report</h1>
+    <p>Generated from: sample_access.log</p>
+
+    <div class="summary">
+        <h2>Summary</h2>
+        <p><strong>Total Requests:</strong> 30</p>
+    </div>
+
+    
+    <div class="summary">
+        <h2>⚠️ Traffic Spikes Detected</h2>
+        
+        <div class="alert">
+            <strong>203.0.113.50</strong> made 5+ requests within 10 seconds
+            (2026-12-01T09:07:00+00:00 to 2026-12-01T09:07:04+00:00)
+        </div>
+        
+    </div>
+    
+
+    <h2>Status Code Breakdown</h2>
+    <table>
+        <tr><th>Status</th><th>Count</th></tr>
+        
+        <tr>
+            <td class="status-2xx">200</td>
+<td>21</td>
+        </tr>
+        
+        <tr>
+            <td class="status-4xx">404</td>
+<td>3</td>
+        </tr>
+        
+        <tr>
+            <td class="status-4xx">403</td>
+<td>3</td>
+        </tr>
+        
+        <tr>
+            <td class="status-5xx">500</td>
+<td>3</td>
+        </tr>
+        
+    </table>
+
+    <h2>Top IPs by Request Count</h2>
+    <table>
+        <tr><th>IP</th><th>Requests</th><th>Error Rate</th></tr>
+        
+        <tr class="">
+            <td>203.0.113.50</td>
+            <td>8</td>
+            <td>0.0%</td>
+        </tr>
+        
+        <tr class="">
+            <td>192.168.1.10</td>
+            <td>5</td>
+            <td>20.0%</td>
+        </tr>
+        
+        <tr class="high-error">
+            <td>10.0.0.5</td>
+            <td>5</td>
+            <td>60.0%</td>
+        </tr>
+        
+        <tr class="high-error">
+            <td>203.0.113.9</td>
+            <td>5</td>
+            <td>100.0%</td>
+        </tr>
+        
+        <tr class="">
+            <td>192.168.1.15</td>
+            <td>4</td>
+            <td>0.0%</td>
+        </tr>
+        
+        <tr class="">
+            <td>192.168.1.22</td>
+            <td>3</td>
+            <td>0.0%</td>
+        </tr>
+        
+    </table>
+
+    <h2>Top Requested Paths</h2>
+    <table>
+        <tr><th>Path</th><th>Requests</th></tr>
+        
+        <tr>
+            <td>/index.html</td>
+            <td>12</td>
+        </tr>
+        
+        <tr>
+            <td>/api/users</td>
+            <td>4</td>
+        </tr>
+        
+        <tr>
+            <td>/about.html</td>
+            <td>3</td>
+        </tr>
+        
+        <tr>
+            <td>/admin</td>
+            <td>3</td>
+        </tr>
+        
+        <tr>
+            <td>/products.html</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>/contact.html</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>/missing-page</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>/api/login</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>/wp-login.php</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>/phpmyadmin</td>
+            <td>1</td>
+        </tr>
+        
+    </table>
+</body>
+</html>
